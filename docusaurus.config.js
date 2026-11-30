@@ -119,10 +119,9 @@ const config = {
           for (const [, version, date] of history.matchAll(/^\| \[([^\]]+)\]\([^)]*\) \| (\d{4}-\d{2}-\d{2}) \|/gm)) {
             dates[`v${version}`] = date;
           }
-          for (const version of versionIds) {
-            if (!(version in dates)) {
-              console.warn(`[release-dates] No release date found for ${version} in ${historyPath}`);
-            }
+          const missing = versionIds.filter((version) => !(version in dates));
+          if (missing.length > 0) {
+            throw new Error(`[release-dates] No release date found in ${historyPath} for: ${missing.join(", ")}`);
           }
           return dates;
         },
