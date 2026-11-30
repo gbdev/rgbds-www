@@ -15,8 +15,8 @@ export const VersionList = ({children}) => {
     const isLatest = version == latestStable;
     return <li key={version}>
       {isLatest ? <b>{VersionLink(version)}</b> : VersionLink(version)}
-      {date && <> (released <time dateTime={date}>{date}</time>{isLatest && ', latest stable'})</>}
-      {!date && isLatest && ' (latest stable)'}
+      {date ? <> (released <time dateTime={date}>{date}</time>{isLatest && ', latest stable'})</>
+            : isLatest ? ' (latest stable)' : null}
     </li>;
   });
 }
