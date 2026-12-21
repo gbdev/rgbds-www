@@ -168,7 +168,13 @@
     <var class="Ar">depend_file</var></dt>
   <dd>Write
       <a class="Xr" href="https://man7.org/linux/man-pages/man1/make.1.html">make(1)</a>
-      dependencies to <var class="Ar">depend_file</var>.</dd>
+      dependencies to <var class="Ar">depend_file</var>. Characters in filenames
+      that are special to GNU Make will be escaped:
+      &#x2018;<code class="Li">$</code>&#x2019; as
+      &#x2018;<code class="Li">$$</code>&#x2019;, and spaces, tabs,
+      &#x2018;<code class="Li">#</code>&#x2019;,
+      &#x2018;<code class="Li">:</code>&#x2019;, and
+      &#x2018;<code class="Li">%</code>&#x2019; with backslashes.</dd>
   <dt id="MG"><a class="permalink" href="#MG"><code class="Fl">-MG</code></a></dt>
   <dd>To be used in conjunction with <code class="Fl">-M</code>. This makes
       <code class="Nm">rgbasm</code> assume that missing files are
